@@ -7,177 +7,196 @@
 <meta name="theme-color" content="#173b38">
 <title>Mein Deutsch</title>
 <style>
-:root{--green:#173b38;--mint:#eaf1ec;--ink:#203b37}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f3;color:var(--ink);font-family:Arial,sans-serif}
-header{background:var(--green);color:white;padding:28px 22px 24px;border-radius:0 0 28px 28px}
-header h1{font-size:28px;margin:8px 0}
-header p{margin:8px 0;color:#d9e8e4}
-nav{display:flex;gap:7px;padding:18px 12px;overflow-x:auto}
-nav button{flex:1;min-width:65px;border:0;border-radius:15px;padding:14px 8px;background:#e6eee9;color:var(--ink);font-size:15px}
-nav button.active,.primary{background:var(--green);color:white}
-main{max-width:680px;margin:auto;padding:12px}
-.card{background:white;border-radius:22px;padding:20px;margin-bottom:16px}
-h2{font-size:21px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,textarea,select{width:100%;padding:14px;border:1px solid #cbd9d0;border-radius:12px;font-size:16px;background:white}
-textarea{min-height:75px}
-button{cursor:pointer}
-.primary,.secondary,.danger{border:0;border-radius:12px;padding:14px;font-size:16px;margin-top:12px}
-.primary{width:100%}
-.secondary{background:var(--mint);color:var(--ink)}
-.danger{background:#fff0ee;color:#a33b36}
-.muted{color:#7b8982}
-.item{border:1px solid #d5e0d9;border-radius:14px;padding:14px;margin:12px 0}
-.de{font-size:19px;font-weight:bold;margin:8px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.hidden{display:none}
-.stat{display:flex;justify-content:space-around;text-align:center;padding:12px 0}
-.stat strong{font-size:25px;display:block}
+body{margin:0;background:#f4f7f3;color:#203b36;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#173b38;color:white;padding:25px 20px 20px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#d5e7df}
+nav{display:flex;gap:8px;padding:15px;overflow:auto}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;background:#dce9e2;color:#173b38;font-size:14px}
+nav button.active,.primary{background:#173b38;color:white}
+main{padding:0 15px 35px;max-width:650px;margin:auto}
+.panel{background:white;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 3px 14px #173b3810}
+h2{font-size:19px;margin:4px 0 15px}
+input,textarea{width:100%;padding:12px;border:1px solid #d5ded8;border-radius:10px;font-size:16px;margin:6px 0 12px;background:#fff;color:#203b36}
+textarea{min-height:65px;resize:vertical}
+label{font-size:13px;color:#60756c}
+.sentence{border-bottom:1px solid #edf0ed;padding:12px 0}
+.sentence:last-child{border:0}
+.de{font-size:18px;font-weight:650;margin-bottom:7px}
+.zh{color:#365d50;margin:4px 0}
+.en{color:#78877f;font-size:14px;margin:4px 0}
+.small{font-size:12px;color:#85928b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{border:0;border-radius:9px;padding:8px 11px;background:#edf3ef;color:#25483d}
+.card{background:#f0f5f0;padding:20px;border-radius:15px;text-align:center;margin:15px 0}
+.card .zh{font-size:21px;font-weight:600;margin:20px 0}
+.answer{display:none;margin-top:18px;padding:12px;background:white;border-radius:10px}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:#edf4ef;border-radius:12px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:24px}
+.empty{color:#87948d;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<h1>📗 Mein Deutsch</h1>
-<p>Meine Sätze. Mein Fortschritt.</p>
-<p>我的德语句子本 · My German Notebook</p>
+<h1>Mein Deutsch 🇩🇪</h1>
+<p>Deutsch · 中文 · English</p>
 </header>
 <nav>
 <button class="active" onclick="showPage('home',this)">首页</button>
-<button onclick="showPage('add',this)">添加</button>
-<button onclick="showPage('quiz',this)">背诵</button>
 <button onclick="showPage('library',this)">句子库</button>
+<button onclick="showPage('add',this)">添加句子</button>
+<button onclick="showPage('practice',this)">背诵</button>
 <button onclick="showPage('stats',this)">统计</button>
 </nav>
 <main>
 <section id="home">
-<div class="card">
-<h2>Guten Tag! 👋</h2>
-<p class="muted">每天学习几句，慢慢建立自己的德语表达库。</p>
-<div class="stat">
-<div><strong id="count">3</strong>收藏句子</div>
-<div><strong>A2–B1</strong>学习水平</div>
-<div><strong>3</strong>学习语言</div>
+<div class="panel">
+<h2>Willkommen! 欢迎学习德语</h2>
+<p>每天学习几个德语句子，让进步一点点累积。</p>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>句子</span></div>
+<div class="stat"><strong id="favtotal">0</strong><span>收藏</span></div>
 </div>
-<button class="primary" onclick="showPage('quiz')">开始今日背诵</button>
+<div class="actions">
+<button class="btn primary" onclick="showPage('practice')">开始背诵</button>
+<button class="btn" onclick="showPage('add')">添加新句子</button>
 </div>
-<div class="card">
-<h2>今日德语</h2>
-<div class="de">Übung macht den Meister.</div>
-<p>🇨🇳 熟能生巧。</p>
-<p>🇬🇧 Practice makes perfect.</p>
 </div>
-</section>
-
-<section id="add" class="hidden">
-<div class="card">
-<h2>添加新句子</h2>
-<label>德语原句 *</label>
-<textarea id="de" placeholder="Ich möchte einen Termin vereinbaren."></textarea>
-<label>中文翻译 *</label>
-<textarea id="zh" placeholder="我想预约一个时间。"></textarea>
-<label>英文翻译 *</label>
-<textarea id="en" placeholder="I would like to make an appointment."></textarea>
-<label>分类</label>
-<select id="cat">
-<option>日常生活</option><option>工作学习</option>
-<option>旅行</option><option>购物</option><option>语法练习</option>
-</select>
-<label>语法和备注</label>
-<textarea id="note" placeholder="语法说明或记忆提示"></textarea>
-<button class="primary" onclick="addSentence()">保存句子</button>
+<div class="panel">
+<h2>今日推荐</h2>
+<div id="daily"></div>
 </div>
 </section>
 
-<section id="library" class="hidden">
-<div class="card">
+<section id="library" hidden>
+<div class="panel">
 <h2>我的句子库</h2>
+<input id="search" placeholder="搜索德语、中文或英语…" oninput="renderLibrary()">
+<label><input type="checkbox" id="onlyfav" onchange="renderLibrary()" style="width:auto"> 只看收藏</label>
 <div id="sentences"></div>
 </div>
 </section>
 
-<section id="quiz" class="hidden">
-<div class="card">
-<h2>今日背诵</h2>
-<p class="muted">看中文，试着说出德语。</p>
-<div id="question"></div>
-<button class="primary" onclick="reveal()">显示答案</button>
-<div id="answer"></div>
-<button class="secondary" onclick="nextQuestion()">下一句</button>
+<section id="add" hidden>
+<div class="panel">
+<h2>添加一个新句子</h2>
+<label>德语 Deutsch</label>
+<textarea id="newde" placeholder="Ich lerne jeden Tag Deutsch."></textarea>
+<label>中文 Chinese</label>
+<textarea id="newzh" placeholder="我每天学习德语。"></textarea>
+<label>英语 English</label>
+<textarea id="newen" placeholder="I learn German every day."></textarea>
+<label>分类 Category</label>
+<input id="newcat" placeholder="例如：日常生活、工作、旅行">
+<button class="btn primary" onclick="addSentence()">保存句子</button>
+<p id="addmsg" class="small"></p>
 </div>
 </section>
 
-<section id="stats" class="hidden">
+<section id="practice" hidden>
+<div class="panel">
+<h2>中译德练习</h2>
+<p class="small">先看中文，试着说出德语，再揭晓答案。</p>
 <div class="card">
-<h2>学习统计</h2>
-<div class="stat">
-<div><strong id="total">3</strong>句子总数</div>
-<div><strong id="saved">0</strong>收藏句子</div>
+<div class="small">请翻译成德语</div>
+<div class="zh" id="question">点击下面的按钮开始</div>
+<div class="en" id="questionen"></div>
+<div class="answer" id="answer"></div>
 </div>
-<p class="muted">坚持每天学习一点点！</p>
+<div class="actions">
+<button class="btn primary" onclick="reveal()">显示答案</button>
+<button class="btn" onclick="nextQuestion()">下一题</button>
+</div>
+</div>
+</section>
+
+<section id="stats" hidden>
+<div class="panel">
+<h2>学习统计</h2>
+<div class="stats">
+<div class="stat"><strong id="statTotal">0</strong><span>总句子</span></div>
+<div class="stat"><strong id="statFav">0</strong><span>收藏句子</span></div>
+</div>
+<p class="small">句子保存在这台设备的浏览器中。</p>
 </div>
 </section>
 </main>
 <script>
 const starter=[
-{de:"Übung macht den Meister.",zh:"熟能生巧。",en:"Practice makes perfect.",cat:"日常生活",note:""},
-{de:"Ich freue mich auf das Wochenende.",zh:"我期待周末。",en:"I am looking forward to the weekend.",cat:"日常生活",note:"sich freuen auf + Akkusativ"},
-{de:"Ich möchte jeden Tag Deutsch lernen.",zh:"我想每天学习德语。",en:"I want to learn German every day.",cat:"学习",note:"möchte 是 möchten 的第一人称单数形式"}
+{de:"Übung macht den Meister.",zh:"熟能生巧。",en:"Practice makes perfect.",cat:"谚语",fav:false},
+{de:"Ich freue mich auf das Wochenende.",zh:"我期待周末。",en:"I am looking forward to the weekend.",cat:"日常生活",fav:false},
+{de:"Ich möchte jeden Tag Deutsch lernen.",zh:"我想每天学习德语。",en:"I want to learn German every day.",cat:"学习",fav:false}
 ];
-let data=JSON.parse(localStorage.getItem("meinDeutsch")||"null")||starter;
-let current=0;
-function save(){localStorage.setItem("meinDeutsch",JSON.stringify(data));update()}
+let data=[];
+try{data=JSON.parse(localStorage.getItem("meinDeutschSentences"))||starter}catch(e){data=starter}
+let current=-1;
+function save(){localStorage.setItem("meinDeutschSentences",JSON.stringify(data));update()}
 function update(){
-document.getElementById("count").textContent=data.length;
 document.getElementById("total").textContent=data.length;
-document.getElementById("saved").textContent=data.filter(x=>x.favorite).length;
-render();
+document.getElementById("favtotal").textContent=data.filter(x=>x.fav).length;
+document.getElementById("statTotal").textContent=data.length;
+document.getElementById("statFav").textContent=data.filter(x=>x.fav).length;
+let d=data.length?data[0]:null;
+document.getElementById("daily").innerHTML=d?`<div class="de">${esc(d.de)}</div><div class="zh">${esc(d.zh)}</div><div class="en">${esc(d.en)}</div>`:"还没有句子，添加第一句吧！";
+renderLibrary();
 }
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showPage(id,btn){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 if(btn)btn.classList.add("active");
-if(id==="quiz")question();
+if(id==="practice")nextQuestion();
+if(id==="stats")update();
 }
 function addSentence(){
-let de=document.getElementById("de").value.trim();
-let zh=document.getElementById("zh").value.trim();
-let en=document.getElementById("en").value.trim();
-if(!de||!zh||!en){alert("请填写德语、中文和英文翻译。");return}
-data.push({de,zh,en,cat:document.getElementById("cat").value,note:document.getElementById("note").value});
+let de=document.getElementById("newde").value.trim();
+let zh=document.getElementById("newzh").value.trim();
+let en=document.getElementById("newen").value.trim();
+if(!de||!zh||!en){document.getElementById("addmsg").textContent="请填写德语、中文和英语。";return}
+data.unshift({de,zh,en,cat:document.getElementById("newcat").value.trim()||"未分类",fav:false});
 save();
-["de","zh","en","note"].forEach(id=>document.getElementById(id).value="");
-alert("句子保存成功！");
+["newde","newzh","newen","newcat"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("addmsg").textContent="保存成功！";
 }
-function render(){
-document.getElementById("sentences").innerHTML=data.map((s,i)=>`
-<div class="item">
-<div class="de">${escapeHTML(s.de)}</div>
-<p>🇨🇳 ${escapeHTML(s.zh)}</p>
-<p>🇬🇧 ${escapeHTML(s.en)}</p>
-<p class="muted">${escapeHTML(s.cat||"")}</p>
-${s.note?`<p class="muted">${escapeHTML(s.note)}</p>`:""}
+function renderLibrary(){
+let q=(document.getElementById("search")?.value||"").toLowerCase();
+let fav=document.getElementById("onlyfav")?.checked;
+let list=data.map((s,i)=>({...s,i})).filter(s=>(!fav||s.fav)&&[s.de,s.zh,s.en,s.cat].join(" ").toLowerCase().includes(q));
+document.getElementById("sentences").innerHTML=list.length?list.map(s=>`
+<div class="sentence">
+<div class="de">${esc(s.de)}</div>
+<div class="zh">${esc(s.zh)}</div>
+<div class="en">${esc(s.en)}</div>
+<div class="small">${esc(s.cat)}</div>
 <div class="actions">
-<button class="secondary" onclick="favorite(${i})">${s.favorite?"★ 已收藏":"☆ 收藏"}</button>
-<button class="danger" onclick="removeSentence(${i})">删除</button>
-</div></div>`).join("");
+<button onclick="speak(${s.i})">🔊 朗读</button>
+<button onclick="toggleFav(${s.i})">${s.fav?"★ 已收藏":"☆ 收藏"}</button>
+<button onclick="removeSentence(${s.i})">删除</button>
+</div></div>`).join(""):'<div class="empty">没有找到句子。</div>';
 }
-function escapeHTML(s){
-return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toggleFav(i){data[i].fav=!data[i].fav;save()}
+function removeSentence(i){if(confirm("确定删除这个句子吗？")){data.splice(i,1);save()}}
+function speak(i){
+if(!("speechSynthesis" in window)){alert("此浏览器暂不支持朗读");return}
+let u=new SpeechSynthesisUtterance(data[i].de);u.lang="de-DE";speechSynthesis.speak(u);
 }
-function favorite(i){data[i].favorite=!data[i].favorite;save()}
-function removeSentence(i){if(confirm("确定删除这句话吗？")){data.splice(i,1);save()}}
-function question(){
-if(!data.length){document.getElementById("question").textContent="请先添加句子。";return}
+function nextQuestion(){
+if(!data.length){document.getElementById("question").textContent="请先添加句子";return}
 current=Math.floor(Math.random()*data.length);
-document.getElementById("question").innerHTML=`<h3>🇨🇳 ${escapeHTML(data[current].zh)}</h3><p>🇬🇧 ${escapeHTML(data[current].en)}</p>`;
+document.getElementById("question").textContent=data[current].zh;
+document.getElementById("questionen").textContent=data[current].en;
+document.getElementById("answer").style.display="none";
 document.getElementById("answer").innerHTML="";
 }
 function reveal(){
-if(data.length)document.getElementById("answer").innerHTML=`<div class="item"><div class="de">${escapeHTML(data[current].de)}</div><p>🇨🇳 ${escapeHTML(data[current].zh)}</p><p>🇬🇧 ${escapeHTML(data[current].en)}</p></div>`;
+if(current<0||!data[current])return;
+let s=data[current];
+document.getElementById("answer").innerHTML=`<div class="de">${esc(s.de)}</div><div class="en">${esc(s.en)}</div><button class="btn" onclick="speak(${current})">🔊 听发音</button>`;
+document.getElementById("answer").style.display="block";
 }
-function nextQuestion(){question()}
 update();
 </script>
 </body>
