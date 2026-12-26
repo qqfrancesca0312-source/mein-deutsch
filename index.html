@@ -1,96 +1,184 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b38">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mein Deutsch">
-<link rel="manifest" href="manifest.json">
 <title>Mein Deutsch</title>
 <style>
-:root{--green:#173b38;--mint:#d9eee4;--ink:#172522;--muted:#66746e;--bg:#f4f7f5;--line:#dce6e0;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
-h1{font-size:25px;margin:0 0 4px}header p{margin:0;color:#c5ddd2;font-size:13px}
-main{max-width:680px;margin:auto;padding:14px 14px 92px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}
-nav button{border:0;background:#e6eee9;color:#3b5148;border-radius:12px;padding:11px 3px;font-size:12px}
-nav button.active{background:var(--green);color:white}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #183b3810}
-h2{font-size:19px;margin:5px 0 12px}.muted{color:var(--muted);font-size:13px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#eaf3ed;padding:12px;border-radius:14px}.stat b{display:block;font-size:23px;color:var(--green)}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cbd9d0;border-radius:11px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:75px;resize:vertical}
-button.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 15px;font-weight:650;width:100%;margin-top:10px}
-button.secondary{background:#eaf1ec;color:var(--green);border:0;border-radius:11px;padding:11px 13px;font-weight:600}
-button.danger{background:#fff0ee;color:#a33b30;border:0;border-radius:10px;padding:8px 10px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.pill{display:inline-block;background:#e8f2ec;color:#315b49;border-radius:99px;padding:5px 9px;font-size:11px}
-.de{font-size:20px;font-weight:700;line-height:1.45}.zh{font-size:16px;color:#596a62;line-height:1.5}
-.progress{height:9px;background:#e5ece7;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:#4b9b76}
-.item{border:1px solid var(--line);padding:13px;border-radius:14px;margin:9px 0;background:#fff}
-.item .de{font-size:16px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.hidden{display:none!important}.center{text-align:center}.big{font-size:24px;font-weight:750;line-height:1.4;margin:16px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:#718078}
+:root{--green:#173b38;--mint:#eaf1ec;--ink:#203b37}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f3;color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:28px 22px 24px;border-radius:0 0 28px 28px}
+header h1{font-size:28px;margin:8px 0}
+header p{margin:8px 0;color:#d9e8e4}
+nav{display:flex;gap:7px;padding:18px 12px;overflow-x:auto}
+nav button{flex:1;min-width:65px;border:0;border-radius:15px;padding:14px 8px;background:#e6eee9;color:var(--ink);font-size:15px}
+nav button.active,.primary{background:var(--green);color:white}
+main{max-width:680px;margin:auto;padding:12px}
+.card{background:white;border-radius:22px;padding:20px;margin-bottom:16px}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:14px;border:1px solid #cbd9d0;border-radius:12px;font-size:16px;background:white}
+textarea{min-height:75px}
+button{cursor:pointer}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:14px;font-size:16px;margin-top:12px}
+.primary{width:100%}
+.secondary{background:var(--mint);color:var(--ink)}
+.danger{background:#fff0ee;color:#a33b36}
+.muted{color:#7b8982}
+.item{border:1px solid #d5e0d9;border-radius:14px;padding:14px;margin:12px 0}
+.de{font-size:19px;font-weight:bold;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none}
+.stat{display:flex;justify-content:space-around;text-align:center;padding:12px 0}
+.stat strong{font-size:25px;display:block}
 </style>
 </head>
 <body>
-<header><h1>📗 Mein Deutsch</h1><p>Meine Sätze. Mein Fortschritt. · 我的德语句子本</p></header>
-<main>
-<nav id="nav">
-<button class="active" data-tab="home">首页</button><button data-tab="add">添加</button><button data-tab="review">背诵</button><button data-tab="library">句子库</button><button data-tab="stats">统计</button>
+<header>
+<h1>📗 Mein Deutsch</h1>
+<p>Meine Sätze. Mein Fortschritt.</p>
+<p>我的德语句子本 · My German Notebook</p>
+</header>
+<nav>
+<button class="active" onclick="showPage('home',this)">首页</button>
+<button onclick="showPage('add',this)">添加</button>
+<button onclick="showPage('quiz',this)">背诵</button>
+<button onclick="showPage('library',this)">句子库</button>
+<button onclick="showPage('stats',this)">统计</button>
 </nav>
+<main>
 <section id="home">
-<div class="card"><h2>Guten Tag! 👋</h2><p class="muted">每天积累几句，慢慢建立自己的德语表达库。</p>
-<div class="statgrid"><div class="stat"><b id="total">0</b><span class="muted">收藏句子</span></div><div class="stat"><b id="due">0</b><span class="muted">待复习</span></div><div class="stat"><b id="known">0</b><span class="muted">已掌握</span></div></div>
-<button class="primary" onclick="showTab('review')">开始今日复习</button></div>
-<div class="card"><h2>学习小提示</h2><p class="muted">先看中文回忆德语，再朗读完整句子。不会的句子安排更早复习。</p><p class="de">Übung macht den Meister.</p><p class="zh">熟能生巧。</p><button class="secondary" onclick="speak('Übung macht den Meister.')">🔊 听发音</button></div>
-<div class="card"><h2>数据备份</h2><p class="muted">句子保存在这台 iPhone 的浏览器中。建议定期导出备份。</p><div class="row"><button class="secondary" onclick="exportData()">导出备份</button><button class="secondary" onclick="document.getElementById('importFile').click()">导入备份</button></div><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"></div>
+<div class="card">
+<h2>Guten Tag! 👋</h2>
+<p class="muted">每天学习几句，慢慢建立自己的德语表达库。</p>
+<div class="stat">
+<div><strong id="count">3</strong>收藏句子</div>
+<div><strong>A2–B1</strong>学习水平</div>
+<div><strong>3</strong>学习语言</div>
+</div>
+<button class="primary" onclick="showPage('quiz')">开始今日背诵</button>
+</div>
+<div class="card">
+<h2>今日德语</h2>
+<div class="de">Übung macht den Meister.</div>
+<p>🇨🇳 熟能生巧。</p>
+<p>🇬🇧 Practice makes perfect.</p>
+</div>
 </section>
-<section id="add" class="hidden"><div class="card"><h2>添加新句子</h2>
-<label>德语原句 *</label><textarea id="newDe" placeholder="Ich möchte einen Termin vereinbaren."></textarea>
-<label>中文翻译 *</label><textarea id="newZh" placeholder="我想预约一个时间。"></textarea>
-<label>分类</label><select id="newCat"><option>日常生活</option><option>工作</option><option>购物</option><option>租房</option><option>看医生</option><option>银行</option><option>交通</option><option>语法</option><option>其他</option></select>
-<label>语法和备注</label><textarea id="newGrammar" placeholder="例如：möchte 是 möchten 的第一人称单数形式。"></textarea>
-<button class="primary" onclick="addSentence()">保存句子</button></div>
-<div class="card"><h2>拍照识别说明</h2><p class="muted">本免费基础版先支持手动输入和复制粘贴。iPhone 可用相机拍摄课本，再通过“实况文本”复制德语句子到上面的输入框。</p></div></section>
-<section id="review" class="hidden"><div class="card"><h2>记忆训练</h2><div class="row"><select id="mode" onchange="renderReview()"><option value="translate">中文提示 → 德语</option><option value="blank">单词填空</option><option value="listen">听力默写</option></select><button class="secondary" onclick="speakCurrent()">🔊 朗读</button></div><div id="reviewCard" class="center"></div></div></section>
-<section id="library" class="hidden"><div class="card"><h2>我的句子库</h2><input id="search" placeholder="搜索德语或中文..." oninput="renderLibrary()"><select id="filter" onchange="renderLibrary()" style="margin-top:8px"><option value="">全部分类</option><option>日常生活</option><option>工作</option><option>购物</option><option>租房</option><option>看医生</option><option>银行</option><option>交通</option><option>语法</option><option>其他</option></select><div id="list"></div></div></section>
-<section id="stats" class="hidden"><div class="card"><h2>学习统计</h2><div class="statgrid"><div class="stat"><b id="sTotal">0</b><span class="muted">总句子</span></div><div class="stat"><b id="sKnown">0</b><span class="muted">已掌握</span></div><div class="stat"><b id="sDue">0</b><span class="muted">待复习</span></div></div><p style="margin-top:18px">掌握比例</p><div class="progress"><span id="bar" style="width:0%"></span></div><p id="percent" class="muted"></p><div id="categoryStats"></div></div></section>
-</main><footer>Mein Deutsch · 数据保存在本机浏览器，请定期导出备份</footer>
+
+<section id="add" class="hidden">
+<div class="card">
+<h2>添加新句子</h2>
+<label>德语原句 *</label>
+<textarea id="de" placeholder="Ich möchte einen Termin vereinbaren."></textarea>
+<label>中文翻译 *</label>
+<textarea id="zh" placeholder="我想预约一个时间。"></textarea>
+<label>英文翻译 *</label>
+<textarea id="en" placeholder="I would like to make an appointment."></textarea>
+<label>分类</label>
+<select id="cat">
+<option>日常生活</option><option>工作学习</option>
+<option>旅行</option><option>购物</option><option>语法练习</option>
+</select>
+<label>语法和备注</label>
+<textarea id="note" placeholder="语法说明或记忆提示"></textarea>
+<button class="primary" onclick="addSentence()">保存句子</button>
+</div>
+</section>
+
+<section id="library" class="hidden">
+<div class="card">
+<h2>我的句子库</h2>
+<div id="sentences"></div>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="card">
+<h2>今日背诵</h2>
+<p class="muted">看中文，试着说出德语。</p>
+<div id="question"></div>
+<button class="primary" onclick="reveal()">显示答案</button>
+<div id="answer"></div>
+<button class="secondary" onclick="nextQuestion()">下一句</button>
+</div>
+</section>
+
+<section id="stats" class="hidden">
+<div class="card">
+<h2>学习统计</h2>
+<div class="stat">
+<div><strong id="total">3</strong>句子总数</div>
+<div><strong id="saved">0</strong>收藏句子</div>
+</div>
+<p class="muted">坚持每天学习一点点！</p>
+</div>
+</section>
+</main>
 <script>
-const KEY='meinDeutschSentencesV1';
-let data=[];
-try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
-if(!data.length){data=[
-{id:1,de:'Ich interessiere mich für die deutsche Sprache.',zh:'我对德语感兴趣。',cat:'日常生活',grammar:'sich interessieren für + Akkusativ：对……感兴趣。',known:false,due:0,interval:1},
-{id:2,de:'Könnten Sie mir bitte helfen?',zh:'您能帮帮我吗？',cat:'日常生活',grammar:'Könnten Sie：礼貌请求，第二虚拟式。',known:false,due:0,interval:1},
-{id:3,de:'Ich habe gestern meine Freundin besucht.',zh:'我昨天拜访了我的朋友。',cat:'日常生活',grammar:'Perfekt：haben + Partizip II；besuchen → besucht。',known:false,due:0,interval:1}
-];save()}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));update()}
-function dueItems(){let now=Date.now();return data.filter(x=>!x.due||x.due<=now)}
-function update(){let due=dueItems().length,known=data.filter(x=>x.known).length;['total','sTotal'].forEach(id=>document.getElementById(id).textContent=data.length);['due','sDue'].forEach(id=>document.getElementById(id).textContent=due);['known','sKnown'].forEach(id=>document.getElementById(id).textContent=known);let p=data.length?Math.round(known/data.length*100):0;document.getElementById('bar').style.width=p+'%';document.getElementById('percent').textContent=p+'% 已掌握';let cats=['日常生活','工作','购物','租房','看医生','银行','交通','语法','其他'];document.getElementById('categoryStats').innerHTML=cats.map(c=>`<p>${c}：${data.filter(x=>x.cat===c).length} 句</p>`).join('');renderLibrary();renderReview()}
-function showTab(t){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(t).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='review')renderReview();if(t==='library')renderLibrary();if(t==='stats')update()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function addSentence(){let de=document.getElementById('newDe').value.trim(),zh=document.getElementById('newZh').value.trim();if(!de||!zh){alert('请填写德语原句和中文翻译。');return}data.unshift({id:Date.now(),de,zh,cat:document.getElementById('newCat').value,grammar:document.getElementById('newGrammar').value.trim(),known:false,due:0,interval:1});save();['newDe','newZh','newGrammar'].forEach(id=>document.getElementById(id).value='');showTab('library');alert('保存成功！')}
-function speak(t){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读');return}let u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}
-function speakCurrent(){let x=reviewItem();if(x)speak(x.de)}
-let reviewIndex=0,revealed=false;
-function reviewItem(){let arr=dueItems();if(!arr.length)arr=data;return arr.length?arr[reviewIndex%arr.length]:null}
-function renderReview(){let box=document.getElementById('reviewCard'),x=reviewItem();revealed=false;if(!x){box.innerHTML='<p class="muted">还没有句子，先去添加吧。</p>';return}let mode=document.getElementById('mode').value;let prompt=mode==='listen'?'先听发音，再尝试默写：':mode==='blank'?'回忆完整句子：':'请把下面中文翻译成德语：';let body=`<p class="pill">${esc(x.cat)}</p><p class="muted">${prompt}</p><div class="big">${esc(x.zh)}</div>`;if(mode==='listen')body+=`<button class="secondary" onclick="speak('${jsq(x.de)}')">🔊 播放德语</button><textarea id="dictation" placeholder="写下你听到的德语..." style="margin-top:12px"></textarea>`;if(mode==='blank'){let words=x.de.split(' ');body+=`<p>${esc(words.map((w,i)=>i%3===1?'_____':w).join(' '))}</p>`}box.innerHTML=body+`<button class="primary" onclick="revealAnswer()">显示答案</button><div id="answer"></div>`}
-function revealAnswer(){let x=reviewItem();if(!x)return;document.getElementById('answer').innerHTML=`<div class="card"><p class="de">${esc(x.de)}</p><p class="muted">语法：${esc(x.grammar||'暂无备注')}</p><button class="secondary" onclick="speak('${jsq(x.de)}')">🔊 听发音</button></div><p class="muted">这句话掌握了吗？</p><div class="row"><button class="secondary" onclick="rate(false)">还不熟悉</button><button class="primary" onclick="rate(true)">已经掌握 ✓</button></div>`}
-function rate(ok){let x=reviewItem();if(!x)return;let days=ok?Math.min((x.interval||1)*2,30):1;x.known=!!ok;x.interval=days;x.due=Date.now()+days*86400000;save();reviewIndex=0;renderReview()}
-function renderLibrary(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('filter')?.value||'';let arr=data.filter(x=>(!f||x.cat===f)&&(x.de.toLowerCase().includes(q)||x.zh.toLowerCase().includes(q)));document.getElementById('list').innerHTML=arr.map(x=>`<div class="item"><span class="pill">${esc(x.cat)}</span> ${x.known?'<span class="pill">已掌握</span>':'<span class="pill">待练习</span>'}<p class="de">${esc(x.de)}</p><p class="zh">${esc(x.zh)}</p>${x.grammar?`<p class="muted">语法：${esc(x.grammar)}</p>`:''}<div class="actions"><button class="secondary" onclick="speak('${jsq(x.de)}')">🔊 发音</button><button class="secondary" onclick="editSentence(${x.id})">编辑</button><button class="danger" onclick="removeSentence(${x.id})">删除</button></div></div>`).join('')||'<p class="muted">没有找到句子。</p>'}
-function removeSentence(id){if(confirm('确定删除这句话吗？')){data=data.filter(x=>x.id!==id);save()}}
-function editSentence(id){let x=data.find(a=>a.id===id);if(!x)return;let de=prompt('修改德语句子',x.de);if(de===null)return;let zh=prompt('修改中文翻译',x.zh);if(zh===null)return;x.de=de;x.zh=zh;save()}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mein-deutsch-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v))throw Error();data=v;save();alert('导入成功！')}catch(err){alert('文件格式不正确。')}};r.readAsText(f)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function jsq(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')}
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+const starter=[
+{de:"Übung macht den Meister.",zh:"熟能生巧。",en:"Practice makes perfect.",cat:"日常生活",note:""},
+{de:"Ich freue mich auf das Wochenende.",zh:"我期待周末。",en:"I am looking forward to the weekend.",cat:"日常生活",note:"sich freuen auf + Akkusativ"},
+{de:"Ich möchte jeden Tag Deutsch lernen.",zh:"我想每天学习德语。",en:"I want to learn German every day.",cat:"学习",note:"möchte 是 möchten 的第一人称单数形式"}
+];
+let data=JSON.parse(localStorage.getItem("meinDeutsch")||"null")||starter;
+let current=0;
+function save(){localStorage.setItem("meinDeutsch",JSON.stringify(data));update()}
+function update(){
+document.getElementById("count").textContent=data.length;
+document.getElementById("total").textContent=data.length;
+document.getElementById("saved").textContent=data.filter(x=>x.favorite).length;
+render();
+}
+function showPage(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="quiz")question();
+}
+function addSentence(){
+let de=document.getElementById("de").value.trim();
+let zh=document.getElementById("zh").value.trim();
+let en=document.getElementById("en").value.trim();
+if(!de||!zh||!en){alert("请填写德语、中文和英文翻译。");return}
+data.push({de,zh,en,cat:document.getElementById("cat").value,note:document.getElementById("note").value});
+save();
+["de","zh","en","note"].forEach(id=>document.getElementById(id).value="");
+alert("句子保存成功！");
+}
+function render(){
+document.getElementById("sentences").innerHTML=data.map((s,i)=>`
+<div class="item">
+<div class="de">${escapeHTML(s.de)}</div>
+<p>🇨🇳 ${escapeHTML(s.zh)}</p>
+<p>🇬🇧 ${escapeHTML(s.en)}</p>
+<p class="muted">${escapeHTML(s.cat||"")}</p>
+${s.note?`<p class="muted">${escapeHTML(s.note)}</p>`:""}
+<div class="actions">
+<button class="secondary" onclick="favorite(${i})">${s.favorite?"★ 已收藏":"☆ 收藏"}</button>
+<button class="danger" onclick="removeSentence(${i})">删除</button>
+</div></div>`).join("");
+}
+function escapeHTML(s){
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function favorite(i){data[i].favorite=!data[i].favorite;save()}
+function removeSentence(i){if(confirm("确定删除这句话吗？")){data.splice(i,1);save()}}
+function question(){
+if(!data.length){document.getElementById("question").textContent="请先添加句子。";return}
+current=Math.floor(Math.random()*data.length);
+document.getElementById("question").innerHTML=`<h3>🇨🇳 ${escapeHTML(data[current].zh)}</h3><p>🇬🇧 ${escapeHTML(data[current].en)}</p>`;
+document.getElementById("answer").innerHTML="";
+}
+function reveal(){
+if(data.length)document.getElementById("answer").innerHTML=`<div class="item"><div class="de">${escapeHTML(data[current].de)}</div><p>🇨🇳 ${escapeHTML(data[current].zh)}</p><p>🇬🇧 ${escapeHTML(data[current].en)}</p></div>`;
+}
+function nextQuestion(){question()}
 update();
 </script>
-</body></html>
+</body>
+</html>
